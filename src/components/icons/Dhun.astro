@@ -1,0 +1,56 @@
+---
+// A taskbar play button. On hover it turns into pause, like the music started.
+// Two halves of the triangle reshape into the two pause bars.
+---
+
+<span class="dhun" aria-hidden="true">
+	<span class="half left"></span>
+	<span class="half right"></span>
+</span>
+
+<style>
+	.dhun {
+		position: relative;
+		display: block;
+		width: 24px;
+		height: 24px;
+		border-radius: 7px;
+		background: var(--accent);
+	}
+
+	.half {
+		position: absolute;
+		top: 7px;
+		width: 5px;
+		height: 10px;
+		background: var(--on-accent);
+		transition:
+			clip-path 140ms ease-in,
+			translate 140ms ease-in;
+	}
+
+	.left {
+		left: 9px;
+		clip-path: polygon(0 0, 100% 25%, 100% 75%, 0 100%);
+	}
+
+	.right {
+		left: 14px;
+		clip-path: polygon(0 25%, 100% 50%, 100% 50%, 0 75%);
+	}
+
+	:global(a:is(:hover, :focus-visible)) .half {
+		translate: -2px 0;
+		transition:
+			clip-path 280ms var(--spring),
+			translate 280ms var(--spring);
+	}
+
+	:global(a:is(:hover, :focus-visible)) .left {
+		clip-path: polygon(0 0, 60% 0, 60% 100%, 0 100%);
+	}
+
+	:global(a:is(:hover, :focus-visible)) .right {
+		clip-path: polygon(40% 0, 100% 0, 100% 100%, 40% 100%);
+	}
+</style>

@@ -1,0 +1,67 @@
+---
+// Switches between light and dark. Picking the same theme as your system
+// clears the choice, so the site goes back to following the system.
+// Which label shows is decided in CSS, so it is right before any JS runs.
+---
+
+<button type="button" class="theme-toggle quiet-link" data-theme-toggle>
+	<span class="to-dark">lights off<span class="sr-only"> (switch to dark theme)</span></span>
+	<span class="to-light">lights on<span class="sr-only"> (switch to light theme)</span></span>
+</button>
+
+<style>
+	.theme-toggle {
+		appearance: none;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.to-light {
+		display: none;
+	}
+
+	:global(:root[data-theme='dark']) .to-dark {
+		display: none;
+	}
+
+	:global(:root[data-theme='dark']) .to-light {
+		display: inline;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:global(:root:not([data-theme='light'])) .to-dark {
+			display: none;
+		}
+
+		:global(:root:not([data-theme='light'])) .to-light {
+			display: inline;
+		}
+	}
+</style>
+
+<script>
+	const root = document.documentElement;
+	const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+	for (const button of document.querySelectorAll('[data-theme-toggle]')) {
+		button.addEventListener('click', () => {
+			const system = systemDark.matches ? 'dark' : 'light';
+			const current = root.dataset.theme ?? system;
+			const next = current === 'dark' ? 'light' : 'dark';
+
+			if (next === system) delete root.dataset.theme;
+			else root.dataset.theme = next;
+
+			try {
+				if (next === system) localStorage.removeItem('theme');
+				else localStorage.setItem('theme', next);
+			} catch {
+				// Storage can be blocked. The switch still works for this page.
+			}
+		});
+	}
+</script>

@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { icons } from '../components/icons';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base>
+	<main class="home">
+		<header>
+			<Image
+				class="avatar"
+				src={site.avatar}
+				alt={site.avatarAlt}
+				width={56}
+				height={56}
+				densities={[1, 2, 3]}
+				loading="eager"
+			/>
+			<h1 class="name">{site.name}</h1>
+			<p class="bio">{site.bio}</p>
+		</header>
+
+		<h2 class="sr-only">things i made</h2>
+		<ul class="projects">
+			{
+				projects.map((project) => {
+					const Icon = icons[project.icon ?? 'dot'];
+					return (
+						<li>
+							<a class="project" href={project.url}>
+								<span class="icon">
+									<Icon />
+								</span>
+								<span class="text">
+									<span class="project-name">{project.name}</span>{' '}
+									<span class="project-description">{project.description}</span>
+								</span>
+							</a>
+						</li>
+					);
+				})
+			}
+		</ul>
+
+		<footer class="footer">
+			<ul class="links">
+				{
+					site.links.map((link) => (
+						<li>
+							<a class="quiet-link" href={link.href}>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+			<ThemeToggle />
+		</footer>
+	</main>
+</Base>
+
+<style>
+	.home {
+		width: min(100% - 48px, 480px);
+		margin-inline: auto;
+		padding-block: clamp(56px, 14vh, 128px) 64px;
+	}
+
+	.avatar {
+		width: 56px;
+		height: 56px;
+		border-radius: 14px;
+		object-fit: cover;
+	}
+
+	.name {
+		margin: 20px 0 0;
+		font-size: 1rem;
+	}
+
+	.bio {
+		margin: 2px 0 0;
+		color: var(--secondary);
+	}
+
+	.projects {
+		display: grid;
+		gap: 2px;
+		margin: 40px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.project {
+		display: grid;
+		grid-template-columns: 24px 1fr;
+		column-gap: 12px;
+		align-items: start;
+		padding-block: 6px;
+		border-radius: 6px;
+		text-decoration: none;
+	}
+
+	.icon {
+		width: 24px;
+		height: 24px;
+	}
+
+	/* 24px lines keep the first line of text centred on the icon,
+	   even when a long description wraps on a phone. */
+	.text {
+		line-height: 24px;
+	}
+
+	.project-name {
+		margin-right: 0.3em;
+		font-weight: 500;
+	}
+
+	.project-description {
+		color: var(--secondary);
+	}
+
+	.footer {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 12px 16px;
+		margin-top: 40px;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.footer :global(.theme-toggle) {
+		margin-left: auto;
+	}
+</style>

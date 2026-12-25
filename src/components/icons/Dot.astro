@@ -1,0 +1,42 @@
+---
+// The default icon for projects that don't have their own yet.
+// A green dot that wobbles like jelly on hover.
+// Copy this file as a starting point for a new icon.
+---
+
+<svg class="dot" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+	<circle cx="12" cy="12" r="8"></circle>
+</svg>
+
+<style>
+	.dot {
+		display: block;
+		overflow: visible;
+	}
+
+	circle {
+		fill: var(--accent);
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+
+	@keyframes jelly {
+		0%,
+		100% {
+			transform: scale(1, 1);
+		}
+		30% {
+			transform: scale(1.18, 0.82);
+		}
+		50% {
+			transform: scale(0.88, 1.12);
+		}
+		70% {
+			transform: scale(1.06, 0.94);
+		}
+	}
+
+	:global(a:is(:hover, :focus-visible)) circle {
+		animation: jelly 520ms ease-out;
+	}
+</style>

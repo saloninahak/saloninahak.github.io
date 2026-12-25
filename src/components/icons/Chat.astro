@@ -1,0 +1,51 @@
+---
+// A chat bubble. On hover the three dots start typing.
+---
+
+<svg class="chat" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+	<path
+		class="bubble"
+		d="M7 4h10a5 5 0 0 1 5 5v3.5a5 5 0 0 1-5 5h-6l-4 3.5v-3.6A5 5 0 0 1 2 12.5V9a5 5 0 0 1 5-5Z"
+	></path>
+	<circle class="dot" cx="7.5" cy="10.75" r="1.4"></circle>
+	<circle class="dot" cx="12" cy="10.75" r="1.4"></circle>
+	<circle class="dot" cx="16.5" cy="10.75" r="1.4"></circle>
+</svg>
+
+<style>
+	.chat {
+		display: block;
+		overflow: visible;
+	}
+
+	.bubble {
+		fill: var(--accent);
+	}
+
+	.dot {
+		fill: var(--on-accent);
+	}
+
+	@keyframes typing {
+		0%,
+		60%,
+		100% {
+			transform: translateY(0);
+		}
+		30% {
+			transform: translateY(-2.5px);
+		}
+	}
+
+	:global(a:is(:hover, :focus-visible)) .dot {
+		animation: typing 640ms ease-in-out 2;
+	}
+
+	:global(a:is(:hover, :focus-visible)) .dot:nth-of-type(2) {
+		animation-delay: 110ms;
+	}
+
+	:global(a:is(:hover, :focus-visible)) .dot:nth-of-type(3) {
+		animation-delay: 220ms;
+	}
+</style>
